@@ -4,49 +4,66 @@
 <!DOCTYPE html>
 <html>
 
-    <head>
-        <meta charset="utf-8">
-        <meta content="width=device-width, initial-scale=1" name="viewport">
-        <link rel="stylesheet" href="{{site.baseurl}}/assets/css/main.css">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <link rel="stylesheet" href="{{site.baseurl}}/assets/css/main.css">
 
-        <h1 class="post-headline">{{site.title}}</h1>
-        <h3 class="post-description">{{site.description}}</h3>
+    {% seo %}
 
-        {% include navigation.html %}
+    {% include favicon.html %}
 
-        {% seo %}
+    {% include mathjax.html %}
 
-        {% include favicon.html %}
+    <!-- Load fontawesome here for faster loadtimes: https://stackoverflow.com/a/35880730/9523246 -->
+    <script type="text/javascript"> (function() { var css = document.createElement('link'); css.href = 'https://use.fontawesome.com/releases/v6.7.2/css/all.css'; css.rel = 'stylesheet'; css.type = 'text/css'; document.getElementsByTagName('head')[0].appendChild(css); })(); </script>
+    <!-- 프리텐다드 Condensed 웹폰트 로드 -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-condensed.min.css" />
 
-        {% include mathjax.html %}
+</head>
 
-        <!-- Load fontawesome here for faster loadtimes: https://stackoverflow.com/a/35880730/9523246 -->
-        <script type="text/javascript"> (function() { var css = document.createElement('link'); css.href = 'https://use.fontawesome.com/releases/v6.7.2/css/all.css'; css.rel = 'stylesheet'; css.type = 'text/css'; document.getElementsByTagName('head')[0].appendChild(css); })(); </script>
+<body>
+<!-- 💡 새로 구축한 상단 글로벌 헤더 영역 -->
+<header class="custom-global-header">
+    <!-- [좌측] 타이틀 및 Blog 메뉴 버튼 (상하 배치) -->
+    <div class="header-left-box">
+        <h1 class="header-site-title"><a href="{{site.baseurl}}/">{{site.title}}</a></h1>
+        <div class="header-menu-box">
+            {% include navigation.html %}
+        </div>
+    </div>
 
-    </head>
+    <!-- [우측] 요청하신 심플한 자기소개 + 작은 프로필 사진 -->
+    <div class="header-right-box">
+        <div class="header-profile-desc simple-version">
+            <p class="header-bio-title">gayoung joo</p>
+            <p class="header-bio-text">Software Engineer & AWS Architect</p>
+        </div>
+        <img class="header-profile-img small-profile" src="{{site.baseurl}}/assets/images/profile.png" alt="Profile">
+    </div>
+</header>
 
-    <body>
-        <main>
-            <article>
-                {{ content }}
-            </article>
-        </main>
+<main>
+    <article>
+        {{ content }}
+    </article>
+</main>
 
-        <footer>
-          <p class="copy">
-            <small> &copy; {{site.title}} {{ site.time | date: '%Y' }}
-                    | Powered by Jekyll and
-                    <a target="_blank" href="https://github.com/jitinnair1/gradfolio/">Gradfolio</a>.
-                    Last updated on {{ site.time | date_to_long_string }}
-            </small>
-          </p>
+<footer>
+    <p class="copy">
+        <small> &copy; {{site.title}} {{ site.time | date: '%Y' }}
+            | Powered by Jekyll and
+            <a target="_blank" href="https://github.com/jitinnair1/gradfolio/">Gradfolio</a>.
+            Last updated on {{ site.time | date_to_long_string }}
+        </small>
+    </p>
 
-        {% include social-footer.html %}
+    {% include social-footer.html %}
 
-        </footer>
+</footer>
 
-        {% include analytics.html %}
+{% include analytics.html %}
 
-    </body>
+</body>
 
 </html>

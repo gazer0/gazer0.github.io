@@ -6,8 +6,8 @@ body {
   max-width: $content-width;
   font-family: $base-font-family;
   margin: 0 auto;
-  line-height: $base-line-height;
-  font-size: $base-font-size;
+  line-height: 1.6;
+  font-size: 16px;
   color: $text-color;
   background-color: $body-bg;
   padding: 2em 1em;
@@ -20,12 +20,14 @@ body {
   }
 }
 
-h1,h2,h3,h4,h5,h6 {
-  font-family: "Lato", "Helvetica Neue", Helvetica, sans-serif;
-  font-weight: bold;
-  line-height: 1.8;
-  margin: 0;
-  text-transform: inherit;
+/* 🌟 블로그 전체 요소를 인텔리제이 서체로 통일 */
+html, body, p, a, h1, h2, h3, h4, h5, h6, span, div, li, ul, ol, input, textarea {
+  font-family: "JetBrains Mono", -apple-system, BlinkMacSystemFont, monospace !important;
+}
+
+/* 우측 이름 영역 굵기 밸런스 유지 */
+.header-profile-desc.simple-version .header-bio-title {
+  font-weight: 800 !important;
 }
 
 
@@ -194,9 +196,155 @@ blockquote {
   }
 }
 
-/* Article list in blog and archive page */
+/* 💡 [핵심 추가] 글 목록 전체 바구니의 가로 폭과 여백을 헤더와 싱크 맞춥니다 */
 .article-list {
-  margin: 1em 0;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  padding: 0 20px !important; /* 👈 헤더 패딩(20px)과 칼같이 맞춰서 튀어나옴 방지! */
+  box-sizing: border-box !important;
 }
+
+/* ==========================================================================
+   ✨ One Page Love 매거진 감성: 헤더보다 컴팩트한 글 제목 밸런스 버전 (h3)
+   ========================================================================== */
+
+/* 1. 각 글 영역을 카드 박스가 아닌, 단정한 '노트 패드 가로선'으로 구분 */
+.article-list h3 {
+  position: relative !important;
+  margin: 28px 0 0 0 !important; /* 위쪽 마진을 살짝 줄여 컴팩트하게 */
+  padding: 12px 0 0 0 !important; /* 안쪽 여백도 슬림하게 조정 */
+  background-color: transparent !important;
+
+  /* 💡 핵심: 박스 테두리를 다 지우고 오직 '아래쪽 실선' 하나로만 미니멀하게 구획 */
+  border: none !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+
+  /* 부드러운 움직임을 위한 시간 차이 세팅 */
+  transition: border-color 0.4s ease, transform 0.4s cubic-bezier(0.25, 1, 0.5, 1) !important;
+}
+
+/* 2. 글 제목 바로 밑 요약문 스타일 튜닝 */
+.article-list h3 + p {
+  margin: 0 0 28px 0 !important; /* 하단 마진 축소 */
+  padding: 6px 0 16px 0 !important; /* 글 하단 여백을 정교하게 좁힘 */
+  background-color: transparent !important;
+  border: none !important;
+
+  color: #666666 !important;
+  font-size: 13.5px !important; /* 요약문 크기도 세트로 줄여서 밸런스 유지 */
+  line-height: 1.6 !important;
+
+  /* 제목이 움직일 때 요약문도 세트로 자연스럽게 움직이도록 설정 */
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1) !important;
+}
+
+/* 🌙 다크 모드 평소 가로 실선 대응 */
+@media (prefers-color-scheme: dark) {
+  .article-list h3 {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  }
+  .article-list h3 + p { color: #94a3b8 !important; }
+}
+
+/* ⭐ 평소 얇고 시크한 제목 폰트 룩 (아까 배경 밀착 코드와 똑같은 0.92em 크기) */
+.article-list h3 a {
+  color: #1a1a1a !important;
+  font-weight: 300 !important; /* 날씬함 극대화 */
+
+  /* 💡 아까 가장 예뻤던 0.92em 크기로 콤팩트하게 고정 */
+  font-size: 0.92em !important;
+
+  text-decoration: none !important;
+  letter-spacing: 0.3px !important;
+  display: inline-block !important;
+  transition: color 0.3s ease !important;
+}
+@media (prefers-color-scheme: dark) {
+  .article-list h3 a { color: #e2e8f0 !important; }
+}
+
+
+/* ==========================================================================
+   🌟 마우스 오버(Hover) 상태: 가로선이 초록색으로 물들며 2px 툭 튀어나오기
+   ========================================================================== */
+
+/* 제목에 마우스를 올렸을 때 하단 라인 컬러를 체인지하고 위로 슬쩍 들어 올림 */
+.article-list h3:hover {
+  border-bottom-color: #60c17d !important; /* 시그니처 그린 선 켜기 */
+  transform: translateY(-2px) !important;   /* 미세하게 위로 툭 일어서는 느좋 모션 */
+}
+
+/* 요약문도 똑같이 부드럽게 위로 연동 유도 */
+.article-list h3:hover + p,
+.article-list h3 + p:hover {
+  transform: translateY(-2px) !important;
+}
+
+/* 요약문에 마우스 올려도 위의 h3 가로선 불 켜기 */
+.article-list h3:has(+ p:hover) {
+  border-bottom-color: #60c17d !important;
+  transform: translateY(-2px) !important;
+}
+
+/* 호버 시 글씨색을 살짝만 더 밀도 높게 잡아주기 */
+.article-list h3:hover a,
+.article-list h3:has(+ p:hover) a {
+  color: #000000 !important;
+}
+@media (prefers-color-scheme: dark) {
+  .article-list h3:hover a, .article-list h3:has(+ p:hover) a { color: #ffffff !important; }
+}
+
+/* 🌿 Global Typography Adjustment */
+
+/* 모든 텍스트 기본 크기 */
+html {
+  font-size: 14px !important;
+}
+
+/* 제목 */
+h1 {
+  font-size: 1.8rem !important;
+}
+
+h2 {
+  font-size: 1.5rem !important;
+}
+
+h3 {
+  font-size: 1.25rem !important;
+}
+
+h4 {
+  font-size: 1.1rem !important;
+}
+
+h5, h6 {
+  font-size: 1rem !important;
+}
+
+/* 게시글 제목 */
+.headline,
+.post-headline {
+  font-size: 1.7rem !important;
+}
+
+/* 본문 */
+p, li, a, blockquote {
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+/* 코드 */
+pre, code {
+  font-size: 0.85rem !important;
+  line-height: 1.6 !important;
+}
+
+/* 버튼 및 입력 요소 */
+button, input, textarea {
+  font-size: 0.9rem !important;
+}
+
 
 
